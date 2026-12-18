@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kick-live-chat"
+version = "0.1.0"
+description = "Read, send and moderate Kick.com live chat from Python (asyncio): typed events, auto-reconnect, connection pooling, OAuth with token refresh, official API + webhooks, AutoMod, command framework, timers, SQLite logging and an overlay relay."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Yerson Perez" }]
+keywords = [
+  "kick", "kick.com", "chat", "chatbot", "bot", "live-chat", "moderation", "automod",
+  "asyncio", "websocket", "pusher", "oauth", "webhooks", "streaming", "obs", "overlay",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Framework :: AsyncIO",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Communications :: Chat",
+  "Typing :: Typed",
+]
+dependencies = [
+  "websockets>=13.0",
+  "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+webhooks = ["cryptography>=42"]
+server = ["cryptography>=42", "uvicorn>=0.30"]
+impersonate = ["curl_cffi>=0.7"]
+all = ["cryptography>=42", "uvicorn>=0.30", "curl_cffi>=0.7"]
+dev = ["pytest>=8", "pytest-asyncio>=0.24", "cryptography>=42", "ruff>=0.6", "mypy>=1.11", "build", "twine"]
+
+[project.scripts]
+kick-chat = "kick_live_chat.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/jersonYs/kick-live-chat-py"
+Issues = "https://github.com/jersonYs/kick-live-chat-py/issues"
+Source = "https://github.com/jersonYs/kick-live-chat-py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kick_live_chat"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "examples", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["error::pytest.PytestUnraisableExceptionWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["E501", "RUF012", "RUF005", "SIM105", "B904"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["RUF006", "RUF043", "B017"]
