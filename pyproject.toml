@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kick-live-chat"
-version = "0.1.0"
+version = "0.1.1"
 description = "Read, send and moderate Kick.com live chat from Python (asyncio): typed events, auto-reconnect, connection pooling, OAuth with token refresh, official API + webhooks, AutoMod, command framework, timers, SQLite logging and an overlay relay."
 readme = "README.md"
 license = { text = "MIT" }

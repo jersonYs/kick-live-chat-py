@@ -9,3 +9,4 @@ build/
 .ruff_cache/
 *.db
 tokens.json
+bot.py
